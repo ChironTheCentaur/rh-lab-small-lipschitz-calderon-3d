@@ -333,9 +333,11 @@ theorem small_lipschitz_cone_strict_separation_witness :
       MathlibExt.Analysis.Scattering.SmallLipschitzCalderon3D.smallLipschitzConeCond_bounds
       (fun _ => ⟨le_rfl, by norm_num⟩)
       MathlibExt.Analysis.Scattering.SmallLipschitzCalderon3D.smallLipschitzConeCond_lipschitz
-      (fun x y => by simp; positivity) hdtn
+      (fun x y => by simp) hdtn
     have h0 := congrFun heq (0 : R3)
-    simp [smallLipschitzConeCond] at h0
+    dsimp only [MathlibExt.Analysis.Scattering.SmallLipschitzCalderon3D.smallLipschitzConeCond] at h0
+    rw [norm_zero, sub_zero, max_eq_right zero_le_one] at h0
+    norm_num at h0
   · let hA := MathlibExt.Analysis.Scattering.CalderonEndToEndDtN3D.continuous_isoMat3
       MathlibExt.Analysis.Scattering.SmallLipschitzCalderon3D.smallLipschitzConeCond_continuous
     let hE := MathlibExt.Analysis.Scattering.CalderonEndToEndDtN3D.isAnisoElliptic_isoMat3
