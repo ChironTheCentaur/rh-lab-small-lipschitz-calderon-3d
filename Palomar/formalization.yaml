@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Haberman-Tataru (2013) Theorem 1 — Raw Small-Lipschitz (W^{1,infty} \ C^1) 3D Calderon Uniqueness in Weak H^1(Q_L)
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of Haberman-Tataru (2013, Duke Math. J. 162(3), Theorem 1) for raw Lipschitz conductivities (W^{1,infty} \ C^1, zero differentiability assumption) on the 3D cube Q_L = (-L/2, L/2]^3 in the non-vacuous Hilbert Sobolev space H^1(Q_L): proves Banach-Alaoglu weak L^2 gradient extraction with exact mollification commutation (requiring no Rademacher theorem), global uniqueness gamma_1 = gamma_2 directly from HasEqualWeakH1AnisoDtN under the explicit small-Lipschitz contraction (144 L / pi)(K / c_min) <= 1/4 for conductivities whose perturbation gamma_k - 1 is supported in closedBall 0 R (2 R < L), and an explicit non-differentiable 3D cone witness gamma_0(x) = 1 + (1/1000) max 0 (1 - ||x||) proved not differentiable at 0, strictly separated from 1 by the weak H^1 DtN map, and uniquely solvable in H^1(Q_3) on the non-C^2-solvable corner trace.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35J15
+  - 35B65
+sources:
+- title: Uniqueness in Calderon's problem with Lipschitz conductivities
+  authors:
+  - Boaz Haberman
+  - Daniel Tataru
+  type: paper
+  location: Duke Mathematical Journal 162 (2013), no. 3, 496-516; doi:10.1215/00127094-2019591
+  relationship: adapts
+  author_endorsement: n/a
+  note: Formalizes Theorem 1 (small-Lipschitz case in W^{1,infty} \ C^1, zero differentiability) on the 3D cube Q_L in weak H^1(Q_L) via Banach-Alaoglu weak L^2 gradient extraction, mollified Haberman-Tataru CGO quasimodes, L^infty DtN perturbation stability, and Plancherel energy passage. Unrestricted large-Lipschitz (Caro-Rogers 2016) and W^{1,3} (Haberman 2015) remain beyond this theorem.
+completeness:
+  scope: complete
+  note: All three compared theorem proofs in Palomar/Solution.lean and all supporting theorems in SmallLipschitzCalderon3D.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized Banach-Alaoglu weak L^2 gradient extraction and strong L^2 mollification convergence without Rademacher, small-Lipschitz Haberman-Tataru distributional Liouville Fourier uniqueness in weak H^1(Q_L), and non-differentiable 3D cone witness with strict DtN separation.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Supporting files under MathlibExt/ include 13 verbatim Apache-2.0 modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Proves the small-Lipschitz contraction regime (144 L / pi)(K / c_min) <= 1/4 on the 3D cube Q_L for raw K-Lipschitz conductivities with compactly supported perturbation gamma - 1 inside closedBall 0 R (2 R < L); unrestricted large-Lipschitz (Caro-Rogers 2016) and W^{1,3} (Haberman 2015) are not claimed here.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: SmallLipschitzCalderon3DChallenge
+  statements:
+  - source: Banach-Alaoglu weak L^2 gradient extraction and exact mollification commutation for raw Lipschitz conductivities
+    lean: SmallLipschitzCalderon3DChallenge.exists_weak_L2_grad_of_lipschitz
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmallLipschitzCalderon3D.exists_weak_L2_grad_of_lipschitz.
+  - source: Haberman-Tataru (2013, Theorem 1), global raw small-Lipschitz 3D Calderon uniqueness in weak H^1(Q_L)
+    lean: SmallLipschitzCalderon3DChallenge.small_lipschitz_calderon_uniqueness_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmallLipschitzCalderon3D.small_lipschitz_calderon_uniqueness_3D_H1.
+  - source: Non-C^1 3D cone witness strictly separated from 1 by weak H^1 DtN and uniquely solvable on cornerSqTrace 3
+    lean: SmallLipschitzCalderon3DChallenge.small_lipschitz_cone_strict_separation_witness
+    module: Palomar.Solution
+    status: proved
+    note: Combines SmallLipschitzCalderon3D cone witness lemmas with small_lipschitz_calderon_uniqueness_3D_H1.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes 13 verbatim upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "SmallLipschitzCalderon3DChallenge.exists_weak_L2_grad_of_lipschitz",
+    "SmallLipschitzCalderon3DChallenge.small_lipschitz_calderon_uniqueness_3D_H1",
+    "SmallLipschitzCalderon3DChallenge.small_lipschitz_cone_strict_separation_witness"
+  ],
+  "definition_names": [
+    "SmallLipschitzCalderon3DChallenge.isoMat3",
+    "SmallLipschitzCalderon3DChallenge.boxCoordEquiv",
+    "SmallLipschitzCalderon3DChallenge.boxCube",
+    "SmallLipschitzCalderon3DChallenge.boxPoint",
+    "SmallLipschitzCalderon3DChallenge.boxSetND",
+    "SmallLipschitzCalderon3DChallenge.gradVec",
+    "SmallLipschitzCalderon3DChallenge.VanishesBoxBdryR",
+    "SmallLipschitzCalderon3DChallenge.jet4",
+    "SmallLipschitzCalderon3DChallenge.IsH1Jet",
+    "SmallLipschitzCalderon3DChallenge.H1Box3",
+    "SmallLipschitzCalderon3DChallenge.H10Box3",
+    "SmallLipschitzCalderon3DChallenge.h1AnisoBilin",
+    "SmallLipschitzCalderon3DChallenge.IsWeakH1AnisoHarmonic",
+    "SmallLipschitzCalderon3DChallenge.HasEqualWeakH1AnisoDtN",
+    "SmallLipschitzCalderon3DChallenge.polyMollifier1D",
+    "SmallLipschitzCalderon3DChallenge.polyMollifier3D",
+    "SmallLipschitzCalderon3DChallenge.mollify3D",
+    "SmallLipschitzCalderon3DChallenge.smallLipschitzConeCond",
+    "SmallLipschitzCalderon3DChallenge.cornerSqTrace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

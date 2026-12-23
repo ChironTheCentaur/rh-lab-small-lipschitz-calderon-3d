@@ -1,0 +1,20 @@
+{
+  "title": "Haberman-Tataru (2013) Theorem 1 \u2014 Raw Small-Lipschitz (W^{1,infty} \\ C^1) 3D Calderon Uniqueness in Weak H^1(Q_L) (Lean 4)",
+  "upload_type": "software",
+  "description": "Machine-checked Lean 4.36.0 formalization of Haberman-Tataru (2013, Duke Math. J. 162(3), Theorem 1) for raw Lipschitz conductivities (W^{1,infty} \\ C^1, zero differentiability) in the non-vacuous Hilbert Sobolev space H^1(Q_L), with Banach-Alaoglu weak L^2 gradient extraction and an explicit non-differentiable 3D cone witness strictly separated from 1.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Calderon problem",
+    "Lipschitz conductivity",
+    "Haberman-Tataru",
+    "inverse problems",
+    "Sobolev space",
+    "formal verification"
+  ]
+}
